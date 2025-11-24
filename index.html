@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Productividad Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="brand">
+                <h1>🚀 Dashboard </h1>
+                <button id="theme-toggle" class="btn-icon" aria-label="Cambiar tema">🌙</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Pendientes</h3>
+                    <span id="stat-pending" class="number">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Completadas</h3>
+                    <span id="stat-completed" class="number">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Sesiones Focus</h3>
+                    <span id="stat-sessions" class="number">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="tasks-panel">
+                <div class="panel-header">
+                    <h2>Mis Tareas</h2>
+                    <button id="btn-open-modal" class="btn-primary">
+                        <span>+</span> Nueva (Ctrl+N)
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="pending">Pendientes</button>
+                    <button class="filter-btn" data-filter="completed">Hechas</button>
+                </div>
+
+                <div id="task-list" class="task-list">
+                    </div>
+                
+                <div id="empty-state" class="empty-state hidden">
+                    <p>🎉 ¡Todo al día! No hay tareas pendientes.</p>
+                </div>
+            </section>
+
+            <section class="timer-panel">
+                <h2>⏱️ Pomodoro</h2>
+                <div class="timer-display">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring__circle" stroke="var(--accent)" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                    </svg>
+                    <div class="time-text" id="timer-display">25:00</div>
+                </div>
+                
+                <div class="timer-controls">
+                    <button id="btn-timer-toggle" class="btn-primary">Iniciar</button>
+                    <button id="btn-timer-reset" class="btn-secondary">Reiniciar</button>
+                </div>
+
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="work">Trabajo</button>
+                    <button class="mode-btn" data-mode="short">Descanso Corto</button>
+                    <button class="mode-btn" data-mode="long">Descanso Largo</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nueva Tarea</h3>
+                <button id="btn-close-modal" class="btn-icon">✕</button>
+            </div>
+            <form id="task-form">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="input-title" required placeholder="¿Qué necesitas hacer?">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <select id="input-priority">
+                            <option value="low">Baja 🟢</option>
+                            <option value="medium" selected>Media 🟡</option>
+                            <option value="high">Alta 🔴</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Límite</label>
+                        <input type="date" id="input-date">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btn-cancel" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">Mensaje aquí</div>
+    <script src="script.js"></script>
+</body>
+</html>
